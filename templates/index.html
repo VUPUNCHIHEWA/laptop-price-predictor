@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Laptop Price Predictor</title>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="title">Laptop Price Predictor</div>
+        
+        <form action="/" method="POST">
+            <div class="form-container">
+                <div class="inputfield">
+                    <label>Ram (GB)</label>
+                    <input class="input" type="text" name="ram" value="{{ request.form['ram'] if request.method == 'POST' else '' }}" required>
+                </div>
+                <div class="inputfield">
+                    <label>Weight (Kg)</label>
+                    <input class="input" type="text" name="weight" value="{{ request.form['weight'] if request.method == 'POST' else '' }}" required>
+                </div>
+
+                <div class="inputfield">
+                    <label>Company</label>
+                    <div class="custom_select">
+                        <select name="company">
+                            {% set company = request.form['company'] if request.method == 'POST' else '' %}
+                            <option value="" {% if company == '' %}selected{% endif %} hidden>Select</option>
+                            <option value="acer" {% if company == 'acer' %}selected{% endif %}>Acer</option>
+                            <option value="apple" {% if company == 'apple' %}selected{% endif %}>Apple</option>
+                            <option value="asus" {% if company == 'asus' %}selected{% endif %}>Asus</option>
+                            <option value="dell" {% if company == 'dell' %}selected{% endif %}>Dell</option>
+                            <option value="hp" {% if company == 'hp' %}selected{% endif %}>HP</option>
+                            <option value="lenovo" {% if company == 'lenovo' %}selected{% endif %}>Lenovo</option>
+                            <option value="msi" {% if company == 'msi' %}selected{% endif %}>MSI</option>
+                            <option value="toshiba" {% if company == 'toshiba' %}selected{% endif %}>Toshiba</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="inputfield">
+                    <label>Type Name</label>
+                    <div class="custom_select">
+                        <select name="typename">
+                            {% set typename = request.form['typename'] if request.method == 'POST' else '' %}
+                            <option value="" {% if typename == '' %}selected{% endif %} hidden>Select</option>
+                            <option value="gaming" {% if typename == 'gaming' %}selected{% endif %}>Gaming</option>
+                            <option value="notebook" {% if typename == 'notebook' %}selected{% endif %}>Note Book</option>
+                            <option value="ultrabook" {% if typename == 'ultrabook' %}selected{% endif %}>Ultra Book</option>
+                            <option value="workstation" {% if typename == 'workstation' %}selected{% endif %}>Workstation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="inputfield">
+                    <label>Operating System</label>
+                    <div class="custom_select">
+                        <select name="opsys">
+                            {% set opsys = request.form['opsys'] if request.method == 'POST' else '' %}
+                            <option value="" {% if opsys == '' %}selected{% endif %} hidden>Select</option>
+                            <option value="windows" {% if opsys == 'windows' %}selected{% endif %}>Windows</option>
+                            <option value="mac" {% if opsys == 'mac' %}selected{% endif %}>Mac</option>
+                            <option value="linux" {% if opsys == 'linux' %}selected{% endif %}>Linux</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="inputfield">
+                    <label>CPU</label>
+                    <div class="custom_select">
+                        <select name="cpuname">
+                            {% set cpuname = request.form['cpuname'] if request.method == 'POST' else '' %}
+                            <option value="" {% if cpuname == '' %}selected{% endif %} hidden>Select</option>
+                            <option value="intelcorei3" {% if cpuname == 'intelcorei3' %}selected{% endif %}>Intel Core i3</option>
+                            <option value="intelcorei5" {% if cpuname == 'intelcorei5' %}selected{% endif %}>Intel Core i5</option>
+                            <option value="intelcorei7" {% if cpuname == 'intelcorei7' %}selected{% endif %}>Intel Core i7</option>
+                            <option value="amd" {% if cpuname == 'amd' %}selected{% endif %}>AMD</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="inputfield full">
+                    <label>GPU</label>
+                    <div class="custom_select">
+                        <select name="gpuname">
+                            {% set gpuname = request.form['gpuname'] if request.method == 'POST' else '' %}
+                            <option value="intel" {% if gpuname == 'intel' %}selected{% endif %}>Intel</option>
+                            <option value="amd" {% if gpuname == 'amd' %}selected{% endif %}>AMD</option>
+                            <option value="nvidia" {% if gpuname == 'nvidia' %}selected{% endif %}>Nvidia</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="check full">
+                    <label><input type="checkbox" name="touchscreen" {{ 'checked' if request.form['touchscreen'] }}> Touch Screen</label>
+                    <label><input type="checkbox" name="ips" {{ 'checked' if request.form['ips'] }}> IPS Display</label>
+                </div>
+
+                <div class="inputfield full">
+                    <input class="btn" type="submit" value="Predict Price">
+                </div>
+            </div>
+        </form>
+
+        {% if pred_value and pred_value != 0 %}
+        <div class="result">
+            <p>Estimated Price</p>
+            <h3>LKR {{ pred_value }}</h3>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

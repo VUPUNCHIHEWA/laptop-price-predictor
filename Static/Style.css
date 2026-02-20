@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #eef2f3;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; padding: 20px;
+}
+
+.wrapper {
+    background: #fff;
+    max-width: 700px; width: 100%;
+    padding: 30px; border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.title {
+    font-size: 24px; font-weight: 600; text-align: center;
+    margin-bottom: 25px; color: #333;
+}
+
+/* Grid Layout */
+.form-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 15px 25px;
+}
+
+.inputfield {
+    display: flex; flex-direction: column;
+}
+
+/* Full width fields (GPU, Button, Result) */
+.full {
+    grid-column: span 2;
+}
+
+.inputfield label {
+    font-size: 14px; margin-bottom: 5px; font-weight: 600; color: #555;
+}
+
+.input, .custom_select select {
+    padding: 10px; border: 1px solid #ddd;
+    border-radius: 8px; font-size: 14px; outline: none;
+    transition: 0.3s; width: 100%;
+}
+
+.input:focus { border-color: #667eea; }
+
+.check {
+    display: flex; gap: 30px; background: #f9f9f9;
+    padding: 10px; border-radius: 8px; justify-content: center;
+}
+
+.btn {
+    padding: 12px; background: #667eea; color: white;
+    border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 16px; transition: 0.3s;
+}
+
+.btn:hover { background: #5a67d8; }
+
+.result {
+    margin-top: 20px; padding: 20px;
+    background: #f0fff4; border: 1px solid #c6f6d5;
+    border-radius: 10px; text-align: center;
+}
+
+.result p { color: #2f855a; font-size: 14px; margin-bottom: 5px; }
+.result h3 { color: #276749; font-size: 22px; }
+
+/* Mobile Responsive */
+@media (max-width: 500px) {
+    .form-container { grid-template-columns: 1fr; }
+    .full { grid-column: span 1; }
+}
